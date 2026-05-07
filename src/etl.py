@@ -1,6 +1,9 @@
 import pandas as pd
 import os
-from kpi_calculator import KPICalculator
+try:
+    from .kpi_calculator import KPICalculator
+except ImportError:
+    from kpi_calculator import KPICalculator
 
 
 class ETLProcessor:
@@ -62,12 +65,12 @@ class ETLProcessor:
         
         # Handle missing values
         before_fill = len(cleaned)
-        cleaned = cleaned.dropna(subset=['order_id', 'product_name', 'quantity', 'unit_price'])
+        cleaned = cleaned.dropna(subset=['order_id', 'customer_id', 'product_name', 'quantity', 'unit_price'])
         after_fill = len(cleaned)
         if before_fill != after_fill:
             print(f"✓ Removed {before_fill - after_fill} rows with missing critical values")
         
-        # Convert data types
+        # Convert data types (now that we've removed NaN values)
         cleaned['order_id'] = cleaned['order_id'].astype(int)
         cleaned['customer_id'] = cleaned['customer_id'].astype(int)
         cleaned['quantity'] = cleaned['quantity'].astype(int)

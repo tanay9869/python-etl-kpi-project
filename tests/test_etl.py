@@ -91,7 +91,7 @@ class TestETLProcessor:
         cleaned_data = etl.transform(raw_data)
         
         # Should remove rows with missing customer_id, negative quantity, zero price, invalid date, and duplicates
-        assert len(cleaned_data) == 3  # Only clean rows remain
+        assert len(cleaned_data) == 2  # Only clean rows remain
         
         # Verify all remaining rows have valid data
         assert all(cleaned_data['quantity'] > 0)
